@@ -29,6 +29,8 @@ export const registerUser = async (req, res) => {
         availability: user.availability,
         earnings: user.earnings,
         role: user.role,
+        trustScore: user.trustScore,
+        workHistory: user.workHistory,
       },
     });
   } catch (error) {
@@ -63,6 +65,8 @@ export const loginUser = async (req, res) => {
         availability: user.availability,
         earnings: user.earnings,
         role: user.role,
+        trustScore: user.trustScore,
+        workHistory: user.workHistory,
       },
     });
   } catch (error) {
@@ -92,6 +96,7 @@ export const updateMe = async (req, res) => {
 
     await user.save();
     return res.json({
+      _id: user._id,
       id: user._id,
       name: user.name,
       email: user.email,
@@ -99,8 +104,38 @@ export const updateMe = async (req, res) => {
       availability: user.availability,
       earnings: user.earnings,
       role: user.role,
+      trustScore: user.trustScore,
+      workHistory: user.workHistory,
     });
   } catch (error) {
     return res.status(500).json({ message: "Profile update failed" });
+  }
+};
+
+export const updateExamSchedule = async (req, res) => {
+  try {
+    const { examStartDate, examEndDate } = req.body;
+    const user = await User.findById(req.user._id);
+
+    if (examStartDate) user.examStartDate = new Date(examStartDate);
+    if (examEndDate) user.examEndDate = new Date(examEndDate);
+
+    await user.save();
+    return res.json({
+      _id: user._id,
+      id: user._id,
+      name: user.name,
+      email: user.email,
+      skills: user.skills,
+      availability: user.availability,
+      earnings: user.earnings,
+      role: user.role,
+      trustScore: user.trustScore,
+      examStartDate: user.examStartDate,
+      examEndDate: user.examEndDate,
+      workHistory: user.workHistory,
+    });
+  } catch (error) {
+    return res.status(500).json({ message: "Exam schedule update failed" });
   }
 };

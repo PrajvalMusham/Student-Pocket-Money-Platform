@@ -10,6 +10,23 @@ const userSchema = new mongoose.Schema(
     availability: { type: String, default: "normal" },
     earnings: { type: Number, default: 0 },
     role: { type: String, default: "student" },
+    trustScore: { type: Number, default: 100, min: 0 },
+    examStartDate: Date,
+    examEndDate: Date,
+    workHistory: [
+      {
+        taskId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Task"
+        },
+        title: String,
+        pay: Number,
+        completedAt: {
+          type: Date,
+          default: Date.now
+        }
+      }
+    ]
   },
   { timestamps: true }
 );
