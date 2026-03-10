@@ -19,7 +19,7 @@ export const getClientApplications = async (req, res) => {
   try {
     const applications = await Application.find({ hostId: req.user._id })
       .populate("taskId", "title pay status createdBy")
-      .populate("studentId", "name email")
+      .populate("studentId", "name email profilePhoto trustScore rating cancellationCount availability workHistory")
       .populate("chatId", "isActive");
 
     return res.json(applications);

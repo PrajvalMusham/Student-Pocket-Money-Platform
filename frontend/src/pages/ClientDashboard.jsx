@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ClipboardList, Plus, CircleDot, Clock, CheckCircle, AlertTriangle, DollarSign, MessageSquare, Inbox, User, XCircle, Coins, ShoppingCart } from "lucide-react";
+import { ClipboardList, Plus, CircleDot, Clock, CheckCircle, AlertTriangle, DollarSign, MessageSquare, Inbox, User, XCircle, Coins, ShoppingCart, Eye } from "lucide-react";
 import api from "../services/api.js";
 import useWallet from "../hooks/useWallet.js";
 import BuyCoinsModal from "../components/BuyCoinsModal.jsx";
+import StudentDetailsModal from "../components/StudentDetailsModal.jsx";
+import AcceptConfirmationModal from "../components/AcceptConfirmationModal.jsx";
 
 const ClientDashboard = () => {
   const navigate = useNavigate();
@@ -13,6 +15,10 @@ const ClientDashboard = () => {
   const [completingTaskId, setCompletingTaskId] = useState(null);
   const [applicationsByTask, setApplicationsByTask] = useState({});
   const [isBuyCoinsModalOpen, setIsBuyCoinsModalOpen] = useState(false);
+  const [selectedStudent, setSelectedStudent] = useState(null);
+  const [confirmAcceptId, setConfirmAcceptId] = useState(null);
+  const [isAccepting, setIsAccepting] = useState(false);
+  const [selectedApplicationLocation, setSelectedApplicationLocation] = useState(null);
   const { balance: coinBalance } = useWallet();
 
   const loadData = async () => {
@@ -69,6 +75,26 @@ const ClientDashboard = () => {
       loadData();
     } catch (err) {
       setError(err.response?.data?.message || "Failed to accept application");
+    }
+  };
+
+  const handleAcceptApplicationClick = (applicationId, student, location) => {
+    setSelectedStudent(student);
+    setSelectedApplicationLocation(location);
+    setConfirmAcceptId(applicationId);
+  };
+
+  const handleConfirmAcceptance = async () => {
+    try {
+      setIsAccepting(true);
+      await handleAcceptApplication(confirmAcceptId);
+      setConfirmAcceptId(null);
+      setSelectedStudent(null);
+      setSelectedApplicationLocation(null);
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to accept application");
+    } finally {
+      setIsAccepting(false);
     }
   };
 
@@ -141,6 +167,28 @@ const ClientDashboard = () => {
       <BuyCoinsModal 
         isOpen={isBuyCoinsModalOpen} 
         onClose={() => setIsBuyCoinsModalOpen(false)} 
+      />
+
+      <StudentDetailsModal
+        isOpen={selectedStudent !== null}
+        onClose={() => {
+          setSelectedStudent(null);
+          setSelectedApplicationLocation(null);
+        }}
+        student={selectedStudent}
+        location={selectedApplicationLocation}
+      />
+
+      <AcceptConfirmationModal
+        isOpen={confirmAcceptId !== null}
+        onConfirm={handleConfirmAcceptance}
+        onCancel={() => {
+          setConfirmAcceptId(null);
+          setSelectedStudent(null);
+          setSelectedApplicationLocation(null);
+        }}
+        studentName={selectedStudent?.name || "Student"}
+        isLoading={isAccepting}
       />
 
       <div className="stat-grid">
@@ -276,10 +324,32 @@ const ClientDashboard = () => {
                       <div className="task-actions">
                         <button
                           type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setSelectedStudent(application.studentId);
+                            setSelectedApplicationLocation(application.studentLocation);
+                          }}
+                          className="btn-secondary"
+                          disabled={!application.studentId}
+                          style={
+                            !application.studentId
+                              ? { opacity: 0.6, cursor: "not-allowed" }
+                              : undefined
+                          }
+                        >
+                          <Eye size={16} />
+                          View Details
+                        </button>
+                        <button
+                          type="button"
                           className="btn-accent"
                           onClick={(event) => {
                             event.stopPropagation();
-                            handleAcceptApplication(application._id);
+                            handleAcceptApplicationClick(
+                              application._id,
+                              application.studentId,
+                              application.studentLocation
+                            );
                           }}
                           disabled={application.status !== "pending" || task.status !== "open"}
                           style={
