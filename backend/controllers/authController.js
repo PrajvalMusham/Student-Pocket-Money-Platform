@@ -1,13 +1,22 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 
+<<<<<<< HEAD
 const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: "7d" });
+=======
+const generateToken = (id) => {
+  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "7d" });
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
 };
 
 export const registerUser = async (req, res) => {
   try {
+<<<<<<< HEAD
     const { name, email, password, role } = req.body;
+=======
+    const { name, email, password } = req.body;
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     if (!name || !email || !password) {
       return res.status(400).json({ message: "Missing required fields" });
     }
@@ -17,10 +26,16 @@ export const registerUser = async (req, res) => {
       return res.status(400).json({ message: "Email already registered" });
     }
 
+<<<<<<< HEAD
     const userRole = role === "client" ? "client" : "student";
     const user = await User.create({ name, email, password, role: userRole });
     return res.status(201).json({
       token: generateToken(user._id, user.role),
+=======
+    const user = await User.create({ name, email, password });
+    return res.status(201).json({
+      token: generateToken(user._id),
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
       user: {
         id: user._id,
         name: user.name,
@@ -29,8 +44,11 @@ export const registerUser = async (req, res) => {
         availability: user.availability,
         earnings: user.earnings,
         role: user.role,
+<<<<<<< HEAD
         trustScore: user.trustScore,
         workHistory: user.workHistory,
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
       },
     });
   } catch (error) {
@@ -56,7 +74,11 @@ export const loginUser = async (req, res) => {
     }
 
     return res.json({
+<<<<<<< HEAD
       token: generateToken(user._id, user.role),
+=======
+      token: generateToken(user._id),
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
       user: {
         id: user._id,
         name: user.name,
@@ -65,8 +87,11 @@ export const loginUser = async (req, res) => {
         availability: user.availability,
         earnings: user.earnings,
         role: user.role,
+<<<<<<< HEAD
         trustScore: user.trustScore,
         workHistory: user.workHistory,
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
       },
     });
   } catch (error) {
@@ -96,7 +121,10 @@ export const updateMe = async (req, res) => {
 
     await user.save();
     return res.json({
+<<<<<<< HEAD
       _id: user._id,
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
       id: user._id,
       name: user.name,
       email: user.email,
@@ -104,13 +132,17 @@ export const updateMe = async (req, res) => {
       availability: user.availability,
       earnings: user.earnings,
       role: user.role,
+<<<<<<< HEAD
       trustScore: user.trustScore,
       workHistory: user.workHistory,
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     });
   } catch (error) {
     return res.status(500).json({ message: "Profile update failed" });
   }
 };
+<<<<<<< HEAD
 
 export const updateExamSchedule = async (req, res) => {
   try {
@@ -139,3 +171,5 @@ export const updateExamSchedule = async (req, res) => {
     return res.status(500).json({ message: "Exam schedule update failed" });
   }
 };
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768

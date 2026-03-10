@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
 import { User, GraduationCap, Calendar, BookOpen, CheckCircle } from "lucide-react";
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
 import api from "../services/api.js";
 
 const Profile = () => {
   const [profile, setProfile] = useState(null);
   const [form, setForm] = useState({ name: "", skills: "", availability: "" });
+<<<<<<< HEAD
   const [examForm, setExamForm] = useState({ examStartDate: "", examEndDate: "" });
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -20,6 +24,10 @@ const Profile = () => {
     end.setHours(0, 0, 0, 0);
     return today >= start && today <= end;
   };
+=======
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
 
   const loadProfile = async () => {
     try {
@@ -30,11 +38,14 @@ const Profile = () => {
         skills: (res.data.skills || []).join(", "),
         availability: res.data.availability || "normal",
       });
+<<<<<<< HEAD
       setExamForm({
         examStartDate: res.data.examStartDate ? res.data.examStartDate.split("T")[0] : "",
         examEndDate: res.data.examEndDate ? res.data.examEndDate.split("T")[0] : "",
       });
       setIsExamPeriod(checkExamPeriod(res.data.examStartDate, res.data.examEndDate));
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     } catch (err) {
       setError(err.response?.data?.message || "Failed to load profile");
     }
@@ -48,10 +59,13 @@ const Profile = () => {
     setForm({ ...form, [event.target.name]: event.target.value });
   };
 
+<<<<<<< HEAD
   const handleExamFormChange = (event) => {
     setExamForm({ ...examForm, [event.target.name]: event.target.value });
   };
 
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
   const handleSubmit = async (event) => {
     event.preventDefault();
     setMessage("");
@@ -67,12 +81,17 @@ const Profile = () => {
       };
       const res = await api.put("/api/auth/me", payload);
       setProfile(res.data);
+<<<<<<< HEAD
       setMessage("Profile updated successfully!");
+=======
+      setMessage("Profile updated");
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     } catch (err) {
       setError(err.response?.data?.message || "Profile update failed");
     }
   };
 
+<<<<<<< HEAD
   const handleExamSubmit = async (event) => {
     event.preventDefault();
     setMessage("");
@@ -274,6 +293,44 @@ const Profile = () => {
           </div>
         )}
       </div>
+=======
+  const examWeek = profile?.availability === "exam week";
+
+  return (
+    <div className="card">
+      <h2>Profile</h2>
+      {examWeek && (
+        <p className="warning">
+          Exam week: focus on lighter tasks and avoid heavy workloads.
+        </p>
+      )}
+      {message && <p className="success">{message}</p>}
+      {error && <p className="error">{error}</p>}
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="name"
+          placeholder="Full name"
+          value={form.name}
+          onChange={handleChange}
+        />
+        <input
+          type="text"
+          name="skills"
+          placeholder="Skills (comma separated)"
+          value={form.skills}
+          onChange={handleChange}
+        />
+        <input
+          type="text"
+          name="availability"
+          placeholder="Availability (normal / exam week)"
+          value={form.availability}
+          onChange={handleChange}
+        />
+        <button type="submit">Save Profile</button>
+      </form>
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     </div>
   );
 };

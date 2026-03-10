@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
+<<<<<<< HEAD
 import { LayoutDashboard, DollarSign, CheckCircle, Clock, Star, Coins } from "lucide-react";
 import api from "../services/api.js";
 import useWallet from "../hooks/useWallet.js";
+=======
+import api from "../services/api.js";
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
 
 const Dashboard = () => {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+<<<<<<< HEAD
   const { balance: coinBalance } = useWallet();
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
 
   const loadDashboard = async () => {
     try {
@@ -22,6 +29,7 @@ const Dashboard = () => {
   }, []);
 
   return (
+<<<<<<< HEAD
     <div className="container">
       <div className="page-header">
         <h1 className="page-title">
@@ -120,6 +128,20 @@ const Dashboard = () => {
             </div>
           </div>
         </>
+=======
+    <div className="card">
+      <h2>Dashboard</h2>
+      {error && <p className="error">{error}</p>}
+      {data && (
+        <div>
+          {data.academicWarning && (
+            <p className="warning">{data.academicWarning}</p>
+          )}
+          <p>Total Earnings: {data.earnings}</p>
+          <p>Completed Tasks: {data.completedCount}</p>
+          <p>Accepted Tasks: {data.acceptedCount}</p>
+        </div>
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
       )}
     </div>
   );

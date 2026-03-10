@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { PenSquare, XCircle, CheckCircle, Send, MapPin, Coins } from "lucide-react";
@@ -7,11 +8,18 @@ import useWallet from "../hooks/useWallet.js";
 const PostTask = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
+=======
+import { useState } from "react";
+import api from "../services/api.js";
+
+const PostTask = () => {
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
   const [form, setForm] = useState({
     title: "",
     description: "",
     pay: "",
     skillsRequired: "",
+<<<<<<< HEAD
     category: "Academic",
     location: "",
     dueDate: "",
@@ -39,11 +47,17 @@ const PostTask = () => {
     };
     loadUser();
   }, [navigate]);
+=======
+  });
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
 
   const handleChange = (event) => {
     setForm({ ...form, [event.target.name]: event.target.value });
   };
 
+<<<<<<< HEAD
   const getJobCoordinates = async () => {
     if (!form.location) {
       setError("Please enter a location first");
@@ -109,10 +123,13 @@ const PostTask = () => {
     }
   };
 
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
   const handleSubmit = async (event) => {
     event.preventDefault();
     setMessage("");
     setError("");
+<<<<<<< HEAD
 
     // Validate coin balance for campus tasks
     if (form.isCampusTask && form.rewardCoins) {
@@ -133,11 +150,17 @@ const PostTask = () => {
       const payload = {
         title: form.title,
         description: form.description,
+=======
+    try {
+      const payload = {
+        ...form,
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
         pay: Number(form.pay),
         skillsRequired: form.skillsRequired
           .split(",")
           .map((s) => s.trim())
           .filter(Boolean),
+<<<<<<< HEAD
         category: form.category,
         location: form.category === "Physical Work" ? form.location : null,
         jobLocation: form.category === "Physical Work" ? jobLocation : null,
@@ -161,11 +184,18 @@ const PostTask = () => {
         rewardCoins: "",
       });
       setJobLocation(null);
+=======
+      };
+      await api.post("/api/tasks", payload);
+      setMessage("Task posted successfully");
+      setForm({ title: "", description: "", pay: "", skillsRequired: "" });
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     } catch (err) {
       setError(err.response?.data?.message || "Failed to post task");
     }
   };
 
+<<<<<<< HEAD
   if (!user || user.role !== "client") {
     return (
       <div className="container">
@@ -367,6 +397,46 @@ const PostTask = () => {
           </button>
         </form>
       </div>
+=======
+  return (
+    <div className="card">
+      <h2>Post a Task</h2>
+      {message && <p className="success">{message}</p>}
+      {error && <p className="error">{error}</p>}
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          name="title"
+          placeholder="Task title"
+          value={form.title}
+          onChange={handleChange}
+          required
+        />
+        <textarea
+          name="description"
+          placeholder="Task description"
+          value={form.description}
+          onChange={handleChange}
+          required
+        />
+        <input
+          type="number"
+          name="pay"
+          placeholder="Pay"
+          value={form.pay}
+          onChange={handleChange}
+          required
+        />
+        <input
+          type="text"
+          name="skillsRequired"
+          placeholder="Skills (comma separated)"
+          value={form.skillsRequired}
+          onChange={handleChange}
+        />
+        <button type="submit">Post Task</button>
+      </form>
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     </div>
   );
 };

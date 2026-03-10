@@ -1,5 +1,6 @@
 import Task from "../models/Task.js";
 import User from "../models/User.js";
+<<<<<<< HEAD
 import Application from "../models/Application.js";
 import Chat from "../models/Chat.js";
 import mongoose from "mongoose";
@@ -57,12 +58,27 @@ export const createTask = async (req, res) => {
       title,
       description,
       pay: isCampusTask ? 0 : pay,
+=======
+
+export const createTask = async (req, res) => {
+  try {
+    const { title, description, pay, skillsRequired } = req.body;
+    if (!title || !description || !pay) {
+      return res.status(400).json({ message: "Missing required fields" });
+    }
+
+    const task = await Task.create({
+      title,
+      description,
+      pay,
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
       skillsRequired: Array.isArray(skillsRequired)
         ? skillsRequired
         : String(skillsRequired || "")
             .split(",")
             .map((s) => s.trim())
             .filter(Boolean),
+<<<<<<< HEAD
       category,
       location: category === "Physical Work" ? location : null,
       dueDate: dueDate ? new Date(dueDate) : null,
@@ -128,11 +144,20 @@ export const createTask = async (req, res) => {
   } catch (error) {
     console.error("Task creation error:", error);
     return res.status(500).json({ message: error.message || "Task creation failed" });
+=======
+      createdBy: req.user._id,
+    });
+
+    return res.status(201).json(task);
+  } catch (error) {
+    return res.status(500).json({ message: "Task creation failed" });
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
   }
 };
 
 export const getTasks = async (req, res) => {
   try {
+<<<<<<< HEAD
     const { category, location, status } = req.query;
     
     // Build filter object - apply category first for efficiency
@@ -230,6 +255,10 @@ export const getTasks = async (req, res) => {
       tasks: allTasks,
       matchCount: allTasks.length,
     });
+=======
+    const tasks = await Task.find().sort({ createdAt: -1 });
+    return res.json(tasks);
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
   } catch (error) {
     return res.status(500).json({ message: "Failed to fetch tasks" });
   }
@@ -237,6 +266,7 @@ export const getTasks = async (req, res) => {
 
 export const acceptTask = async (req, res) => {
   try {
+<<<<<<< HEAD
     const { studentLocation } = req.body;
     const user = await User.findById(req.user._id);
     
@@ -261,6 +291,8 @@ export const acceptTask = async (req, res) => {
       });
     }
 
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     const task = await Task.findById(req.params.id);
     if (!task) {
       return res.status(404).json({ message: "Task not found" });
@@ -269,6 +301,7 @@ export const acceptTask = async (req, res) => {
       return res.status(400).json({ message: "Task not open" });
     }
 
+<<<<<<< HEAD
     const existingApplication = await Application.findOne({
       taskId: task._id,
       studentId: req.user._id,
@@ -303,11 +336,19 @@ export const acceptTask = async (req, res) => {
     const application = await Application.create(applicationData);
 
     return res.status(201).json(application.toObject());
+=======
+    task.status = "accepted";
+    task.acceptedBy = req.user._id;
+    await task.save();
+
+    return res.json(task);
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
   } catch (error) {
     return res.status(500).json({ message: "Failed to accept task" });
   }
 };
 
+<<<<<<< HEAD
 export const getTaskById = async (req, res) => {
   try {
     const taskId = req.params.id;
@@ -338,6 +379,10 @@ export const completeTask = async (req, res) => {
   try {
     const { skipped } = req.body;
     
+=======
+export const completeTask = async (req, res) => {
+  try {
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     const task = await Task.findById(req.params.id);
     if (!task) {
       return res.status(404).json({ message: "Task not found" });
@@ -345,6 +390,7 @@ export const completeTask = async (req, res) => {
     if (task.status !== "accepted") {
       return res.status(400).json({ message: "Task not accepted" });
     }
+<<<<<<< HEAD
     // Client (creator) can mark task complete
     if (!task.createdBy || String(task.createdBy) !== String(req.user._id)) {
       return res.status(403).json({ message: "Not authorized" });
@@ -582,3 +628,21 @@ export const updateTask = async (req, res) => {
     return res.status(500).json({ message: error.message || "Failed to update task" });
   }
 };
+=======
+    if (!task.acceptedBy || String(task.acceptedBy) !== String(req.user._id)) {
+      return res.status(403).json({ message: "Not authorized" });
+    }
+
+    task.status = "completed";
+    await task.save();
+
+    await User.findByIdAndUpdate(req.user._id, {
+      $inc: { earnings: task.pay },
+    });
+
+    return res.json(task);
+  } catch (error) {
+    return res.status(500).json({ message: "Failed to complete task" });
+  }
+};
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768

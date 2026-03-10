@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+<<<<<<< HEAD
 import { useState, useEffect } from "react";
 import { Briefcase, LayoutDashboard, Gavel, BookOpen, ClipboardList, PenSquare, User, LogOut, Sun, Moon } from "lucide-react";
 import logo from "../assets/images/studearn-logo.svg";
@@ -117,6 +118,34 @@ const NavBar = () => {
             </Link>
             <button type="button" onClick={handleLogout}>
               <LogOut size={16} />
+=======
+
+const NavBar = () => {
+  const navigate = useNavigate();
+  const token = localStorage.getItem("token");
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
+
+  return (
+    <nav className="nav">
+      <div className="nav-left">
+        <Link to="/tasks" className="nav-brand">
+          Student Pocket Money
+        </Link>
+      </div>
+      <div className="nav-right">
+        {token ? (
+          <>
+            <Link to="/tasks">Tasks</Link>
+            <Link to="/post">Post Task</Link>
+            <Link to="/dashboard">Dashboard</Link>
+            <Link to="/profile">Profile</Link>
+            <button type="button" onClick={handleLogout}>
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
               Logout
             </button>
           </>

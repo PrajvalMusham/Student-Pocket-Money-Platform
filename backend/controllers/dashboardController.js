@@ -13,7 +13,10 @@ export const getDashboard = async (req, res) => {
 
     return res.json({
       earnings: req.user.earnings,
+<<<<<<< HEAD
       trustScore: req.user.trustScore,
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
       completedCount,
       acceptedCount,
       academicWarning:

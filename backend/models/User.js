@@ -6,11 +6,15 @@ const userSchema = new mongoose.Schema(
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
+<<<<<<< HEAD
     profilePhoto: { type: String, default: null },
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
     skills: { type: [String], default: [] },
     availability: { type: String, default: "normal" },
     earnings: { type: Number, default: 0 },
     role: { type: String, default: "student" },
+<<<<<<< HEAD
     trustScore: { type: Number, default: 100, min: 0 },
     rating: { type: Number, default: 5, min: 0, max: 5 },
     cancellationCount: { type: Number, default: 0, min: 0 },
@@ -30,6 +34,8 @@ const userSchema = new mongoose.Schema(
         }
       }
     ]
+=======
+>>>>>>> 88cd139a465b2dd0b173e63e6b7a239dc38e9768
   },
   { timestamps: true }
 );
